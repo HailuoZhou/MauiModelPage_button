@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:BaseContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiModelPage.ViewModels"
+             xmlns:models="clr-namespace:MauiModelPage.Models"
+             xmlns:local="clr-namespace:MauiModelPage"
+             x:Class="MauiModelPage.Views.BenefitsCardPage"
+             x:DataType="viewmodels:BenefitsCardPageViewModel"
+             Title="Benefits Card"
+             Shell.TabBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,20"
+            Spacing="20">
+            
+            <Label
+                Text="{Binding Title}"
+                Style="{StaticResource Headline}"
+                HorizontalOptions="Center"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <!-- Benefits Card Display -->
+            <Frame
+                BackgroundColor="#1a1a2e"
+                Padding="0"
+                CornerRadius="15"
+                HasShadow="True"
+                HeightRequest="200"
+                Margin="0,10,0,0">
+                
+                <Grid Padding="20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    
+                    <!-- Card Header -->
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        
+                        <Label
+                            Grid.Column="0"
+                            Text="BENEFITS CARD"
+                            FontSize="12"
+                            FontAttributes="Bold"
+                            TextColor="White"
+                            VerticalOptions="Start" />
+                            
+                        <Label
+                            Grid.Column="1"
+                            Text="💳"
+                            FontSize="20"
+                            TextColor="Gold"
+                            VerticalOptions="Start" />
+                    </Grid>
+                    
+                    <!-- Card Number -->
+                    <Label
+                        Grid.Row="2"
+                        Text="{Binding CardNumber}"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        HorizontalOptions="Start" />
+                    
+                    <!-- Card Details -->
+                    <Grid Grid.Row="3" ColumnSpacing="20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="MEMBER SINCE" FontSize="8" TextColor="#CCCCCC" />
+                            <Label Text="{Binding MemberSince}" FontSize="12" TextColor="White" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                        
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="TIER" FontSize="8" TextColor="#CCCCCC" />
+                            <Label Text="{Binding MembershipTier}" FontSize="12" TextColor="Gold" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                        
+                        <VerticalStackLayout Grid.Column="2">
+                            <Label Text="POINTS" FontSize="8" TextColor="#CCCCCC" />
+                            <Label Text="{Binding Points}" FontSize="12" TextColor="White" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Grid>
+            </Frame>
+
+            <!-- Benefits Summary -->
+            <Label
+                Text="Your Benefits"
+                FontSize="18"
+                FontAttributes="Bold"
+                TextColor="#333333"
+                Margin="0,20,0,5" />
+
+            <!-- Benefits List -->
+            <CollectionView ItemsSource="{Binding Benefits}" HeightRequest="250">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Benefit">
+                        <Grid Padding="15,10" BackgroundColor="White">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            
+                            <Label
+                                Grid.Column="0"
+                                Text="{Binding Icon}"
+                                FontSize="20"
+                                VerticalOptions="Center"
+                                Margin="0,0,15,0" />
+                                
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label
+                                    Text="{Binding Title}"
+                                    FontSize="16"
+                                    FontAttributes="Bold"
+                                    TextColor="#333333" />
+                                <Label
+                                    Text="{Binding Description}"
+                                    FontSize="12"
+                                    TextColor="#666666" />
+                            </VerticalStackLayout>
+                            
+                            <Label
+                                Grid.Column="2"
+                                Text="{Binding Value}"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TextColor="#007ACC"
+                                VerticalOptions="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Action Buttons -->
+            <Grid ColumnSpacing="10" RowSpacing="10" Margin="0,20,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Button
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Text="🎁 Redeem Points"
+                    Command="{Binding RedeemPointsCommand}"
+                    BackgroundColor="#28A745"
+                    TextColor="White"
+                    HeightRequest="50"
+                    CornerRadius="8" />
+
+                <Button
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Text="📊 View History"
+                    Command="{Binding ViewHistoryCommand}"
+                    BackgroundColor="#17A2B8"
+                    TextColor="White"
+                    HeightRequest="50"
+                    CornerRadius="8" />
+
+                <Button
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Text="📧 Share Card"
+                    Command="{Binding ShareCardCommand}"
+                    BackgroundColor="#FD7E14"
+                    TextColor="White"
+                    HeightRequest="50"
+                    CornerRadius="8" />
+
+                <Button
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Text="🏠 Back to Activity"
+                    Command="{Binding BackToActivityCommand}"
+                    BackgroundColor="#6C757D"
+                    TextColor="White"
+                    HeightRequest="50"
+                    CornerRadius="8" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</local:BaseContentPage>

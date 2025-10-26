@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiModelPage.ViewModels"
+             x:Class="MauiModelPage.Views.DocumentationPage"
+             x:DataType="viewmodels:DocumentationPageViewModel"
+             Title="Documentation"
+             Shell.TabBarIsVisible="False"
+             Shell.NavBarIsVisible="True">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,20"
+            Spacing="20">
+            
+            <Label
+                Text="{Binding Title}"
+                Style="{StaticResource Headline}"
+                HorizontalOptions="Center"
+                SemanticProperties.HeadingLevel="Level1" />
+                
+            <Label
+                Text="Complete App Documentation"
+                Style="{StaticResource SubHeadline}"
+                HorizontalOptions="Center"
+                SemanticProperties.HeadingLevel="Level2" />
+
+            <!-- Overview Section -->
+            <Frame BackgroundColor="#F0F8FF" Padding="20" CornerRadius="10">
+                <VerticalStackLayout Spacing="15">
+                    <Label
+                        Text="📖 Overview"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="#007ACC" />
+                        
+                    <Label
+                        Text="This application is built using .NET MAUI (Multi-platform App UI) with a modern MVVM architecture. It demonstrates Shell navigation, modal presentations, and intelligent navigation tracking."
+                        FontSize="14"
+                        TextColor="#333333" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Architecture Section -->
+            <Frame BackgroundColor="#F0FFF0" Padding="20" CornerRadius="10">
+                <VerticalStackLayout Spacing="15">
+                    <Label
+                        Text="🏗️ Architecture"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="#28A745" />
+                        
+                    <Label
+                        Text="• MVVM Pattern with CommunityToolkit.Mvvm"
+                        FontSize="14"
+                        TextColor="#333333" />
+                        
+                    <Label
+                        Text="• Dependency Injection for services and ViewModels"
+                        FontSize="14"
+                        TextColor="#333333" />
+                        
+                    <Label
+                        Text="• Shell Navigation with tab-based routing"
+                        FontSize="14"
+                        TextColor="#333333" />
+                        
+                    <Label
+                        Text="• Custom navigation tracking service"
+                        FontSize="14"
+                        TextColor="#333333" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Navigation Section -->
+            <Frame BackgroundColor="#FFF5EE" Padding="20" CornerRadius="10">
+                <VerticalStackLayout Spacing="15">
+                    <Label
+                        Text="🧭 Navigation System"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="#FD7E14" />
+                        
+                    <Label
+                        Text="Home Tab: Main dashboard with interactive counter"
+                        FontSize="14"
+                        TextColor="#333333" />
+                        
+                    <Label
+                        Text="Activity Tab: Shows recent user activities and actions"
+                        FontSize="14"
+                        TextColor="#333333" />
+                        
+                    <Label
+                        Text="Help Tab: Comprehensive help system with modal overlay design"
+                        FontSize="14"
+                        TextColor="#333333" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Technical Details -->
+            <Label
+                Text="Technical Implementation"
+                FontSize="18"
+                FontAttributes="Bold"
+                TextColor="#333333"
+                Margin="0,10,0,5" />
+
+            <CollectionView ItemsSource="{Binding TechnicalFeatures}" HeightRequest="200">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="{x:Type x:String}">
+                        <Grid Padding="10,5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            
+                            <Label
+                                Grid.Column="0"
+                                Text="•"
+                                FontSize="16"
+                                TextColor="#007ACC"
+                                VerticalOptions="Start"
+                                Margin="0,0,10,0" />
+                                
+                            <Label
+                                Grid.Column="1"
+                                Text="{Binding .}"
+                                FontSize="14"
+                                TextColor="#333333"
+                                VerticalOptions="Start" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Navigation Actions -->
+            <Grid ColumnSpacing="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Button
+                    Grid.Column="0"
+                    Text="🚀 Quick Start"
+                    Command="{Binding GoToQuickStartCommand}"
+                    BackgroundColor="#007ACC"
+                    TextColor="White"
+                    HeightRequest="50"
+                    CornerRadius="8" />
+
+                <Button
+                    Grid.Column="1"
+                    Text="❓ Help Center"
+                    Command="{Binding GoToHelpCommand}"
+                    BackgroundColor="#28A745"
+                    TextColor="White"
+                    HeightRequest="50"
+                    CornerRadius="8" />
+            </Grid>
+
+            <!-- Back Button -->
+            <Button
+                Text="← Back"
+                Command="{Binding NavigateBackCommand}"
+                BackgroundColor="#6C757D"
+                TextColor="White"
+                HeightRequest="50"
+                CornerRadius="8"
+                Margin="0,20,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

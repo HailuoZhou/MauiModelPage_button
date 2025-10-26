@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:BaseContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiModelPage.ViewModels"
+             xmlns:local="clr-namespace:MauiModelPage"
+             x:Class="MauiModelPage.Views.ActivityPage"
+             x:DataType="viewmodels:ActivityPageViewModel"
+             Title="Activity">
+
+    <VerticalStackLayout
+        Padding="30,0"
+        Spacing="25"
+        VerticalOptions="Center"
+        HorizontalOptions="Center">
+        
+        <Label
+            Text="{Binding Title}"
+            Style="{StaticResource Headline}"
+            HorizontalOptions="Center"
+            SemanticProperties.HeadingLevel="Level1" />
+
+        <!-- Navigation Buttons -->
+        <Grid ColumnSpacing="15" RowSpacing="15" Margin="0,30,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            
+            <Button
+                Grid.Column="0"
+                Text="👤 Profile"
+                Command="{Binding ProfileCommand}"
+                BackgroundColor="#007ACC"
+                TextColor="White"
+                FontSize="16"
+                FontAttributes="Bold"
+                HeightRequest="80"
+                CornerRadius="10"
+                SemanticProperties.Hint="Navigate to profile page" />
+                
+            <Button
+                Grid.Column="1"
+                Text="💳 Benefits Card"
+                Command="{Binding BenefitsCardCommand}"
+                BackgroundColor="#28A745"
+                TextColor="White"
+                FontSize="16"
+                FontAttributes="Bold"
+                HeightRequest="80"
+                CornerRadius="10"
+                SemanticProperties.Hint="Navigate to benefits card page" />
+        </Grid>
+            
+    </VerticalStackLayout>
+
+</local:BaseContentPage>

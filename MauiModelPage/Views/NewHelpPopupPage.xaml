@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+               xmlns:viewmodels="clr-namespace:MauiModelPage.ViewModels"
+               x:Class="MauiModelPage.Views.NewHelpPopupPage"
+               x:DataType="viewmodels:NewHelpPopupPageViewModel"
+               CanBeDismissedByTappingOutsideOfPopup="True">
+        <!--<Grid
+            BackgroundColor="White"
+            Padding="0"
+            VerticalOptions="Fill"
+            HorizontalOptions="Fill">
+            
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                
+             
+                <Grid Grid.Row="0" Padding="20,15" BackgroundColor="#F8F9FA">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    
+                    <Label
+                        Grid.Column="0"
+                        Text="{Binding Title}"
+                        FontSize="24"
+                        FontAttributes="Bold"
+                        VerticalOptions="Center"
+                        HorizontalOptions="Start"
+                        TextColor="#333333" />
+                        
+                    <Button
+                        Grid.Column="1"
+                        Text="✕"
+                        Command="{Binding CloseCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="#666666"
+                        FontSize="18"
+                        WidthRequest="40"
+                        HeightRequest="40"
+                        CornerRadius="20"
+                        BorderWidth="1"
+                        BorderColor="LightGray" />
+                </Grid>
+                
+           
+                <Grid Grid.Row="1" Padding="20" ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    
+                    <Button
+                        Grid.Column="0"
+                        Text="Quick Start"
+                        Command="{Binding QuickStartCommand}"
+                        BackgroundColor="#007ACC"
+                        TextColor="White"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        HeightRequest="80"
+                        CornerRadius="10" />
+                        
+                    <Button
+                        Grid.Column="1"
+                        Text="Documentation"
+                        Command="{Binding DocumentationCommand}"
+                        BackgroundColor="#28A745"
+                        TextColor="White"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        HeightRequest="80"
+                        CornerRadius="10" />
+                </Grid>
+                
+  
+                <Grid Grid.Row="2" Padding="20,0,20,20" ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    
+                    <Button
+                        Grid.Column="0"
+                        Text="💬 Chat Support"
+                        BackgroundColor="#17A2B8"
+                        TextColor="White"
+                        FontSize="14"
+                        HeightRequest="60"
+                        CornerRadius="8" />
+                        
+                    <Button
+                        Grid.Column="1"
+                        Text="📁 File Upload"
+                        BackgroundColor="#FD7E14"
+                        TextColor="White"
+                        FontSize="14"
+                        HeightRequest="60"
+                        CornerRadius="8" />
+                </Grid>
+                
+       
+                <Grid Grid.Row="3" Padding="20" RowSpacing="10" VerticalOptions="Start">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    
+                    <Label
+                        Grid.Row="0"
+                        Text="Search Help Topics"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        TextColor="#333333"
+                        Margin="0,0,0,10" />
+                    
+                    <Grid Grid.Row="1" ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        
+                        <Entry
+                            Grid.Column="0"
+                            Placeholder="Search for help topics..."
+                            BackgroundColor="White"
+                            TextColor="#333333"
+                            PlaceholderColor="#999999"
+                            HeightRequest="45"
+                            VerticalOptions="Center" />
+                            
+                        <Button
+                            Grid.Column="1"
+                            Text="🔍"
+                            BackgroundColor="#6C757D"
+                            TextColor="White"
+                            FontSize="16"
+                            WidthRequest="50"
+                            HeightRequest="45"
+                            CornerRadius="8" />
+                    </Grid>
+                </Grid>
+                
+            </Grid>
+        </Grid>-->
+
+    <!-- Full screen, clean background - no shadows or transparency -->
+    <Grid BackgroundColor="White">
+
+        <!-- Title Bar (like a normal page) -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header/Title Bar -->
+        <Grid Grid.Row="0" 
+              BackgroundColor="#F8F9FA" 
+              Padding="20,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Label Grid.Column="0"
+                   Text="help" 
+                   FontSize="20" 
+                   FontAttributes="Bold"
+                   VerticalOptions="Center" />
+
+            <Button Grid.Column="1"
+                    Text="✕"
+                    BackgroundColor="Transparent"
+                    TextColor="Gray"
+                    FontSize="18"
+                   Command="{Binding DocumentationCommand}"
+                    WidthRequest="40"
+                    HeightRequest="40" />
+        </Grid>
+
+        <!-- Content Area (like a normal page content) -->
+        <ScrollView Grid.Row="1" Padding="20">
+            <StackLayout Spacing="20">
+
+                <!-- Getting Started Section -->
+                <StackLayout Spacing="10">
+                    <Label Text="Getting Started" 
+                           FontSize="18" 
+                           FontAttributes="Bold" 
+                           TextColor="#333" />
+                    <BoxView Color="LightGray" HeightRequest="1" />
+                    <Label Text="• Navigate using the bottom tabs" />
+                    <Label Text="• Use the search feature to find items" />
+                    <Label Text="• Tap on any item for more details" />
+                </StackLayout>
+
+                <!-- Features Section -->
+                <StackLayout Spacing="10">
+                    <Label Text="Key Features" 
+                           FontSize="18" 
+                           FontAttributes="Bold" 
+                           TextColor="#333" />
+                    <BoxView Color="LightGray" HeightRequest="1" />
+                    <Label Text="• Home: View your dashboard and recent activity" />
+                    <Label Text="• Activity: Track your progress and history" />
+                    <Label Text="• Settings: Customize your preferences" />
+                </StackLayout>
+
+                <!-- FAQ Section -->
+                <StackLayout Spacing="10">
+                    <Label Text="Frequently Asked Questions" 
+                           FontSize="18" 
+                           FontAttributes="Bold" 
+                           TextColor="#333" />
+                    <BoxView Color="LightGray" HeightRequest="1" />
+
+                    <Label Text="Q: How do I reset my preferences?" 
+                           FontAttributes="Bold" />
+                    <Label Text="A: Go to Settings and tap 'Reset to Default'" 
+                           Margin="10,0,0,10" />
+
+                    <Label Text="Q: Can I export my data?" 
+                           FontAttributes="Bold" />
+                    <Label Text="A: Yes, use the Export option in the Activity tab" 
+                           Margin="10,0,0,10" />
+                </StackLayout>
+
+                <!-- Contact Section -->
+                <StackLayout Spacing="10">
+                    <Label Text="Need More Help?" 
+                           FontSize="18" 
+                           FontAttributes="Bold" 
+                           TextColor="#333" />
+                    <BoxView Color="LightGray" HeightRequest="1" />
+                    <Label Text="Email us at: support@yourapp.com" />
+                    <Label Text="Visit our website: www.yourapp.com/help" />
+                </StackLayout>
+
+            </StackLayout>
+        </ScrollView>
+
+    </Grid>
+
+
+</toolkit:Popup>

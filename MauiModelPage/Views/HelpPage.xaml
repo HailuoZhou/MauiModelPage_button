@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiModelPage.ViewModels"
+             x:Class="MauiModelPage.Views.HelpPage"
+             x:DataType="viewmodels:HelpPageViewModel"
+             Shell.PresentationMode="ModalAnimated"
+             Title="Help"
+             BackgroundColor="Transparent">
+
+    <Grid Margin="0,0,0,80">
+        <!-- 80 is typical tab bar height -->
+        <!-- Top 20% dimmed background -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0.15*" />
+            <RowDefinition Height="0.85*" />
+        </Grid.RowDefinitions>
+        
+        <!-- Dimmed top section - shows underlying page -->
+        <BoxView 
+            Grid.Row="0"
+            BackgroundColor="Black" 
+            Opacity="0.5" />
+        
+        <!-- Modal content container - bottom 80% -->
+        <Border
+            Grid.Row="1"
+            BackgroundColor="White"
+            Stroke="LightGray"
+            StrokeThickness="1"
+            Padding="0"
+            VerticalOptions="Fill"
+            HorizontalOptions="Fill">
+            
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- 1. Header Section with Title and Close Button -->
+        <Grid Grid.Row="0" Padding="20,15" BackgroundColor="#F8F9FA">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+                        <Label
+                        Grid.Column="0"
+                        Text="{Binding Title}"
+                        FontSize="24"
+                        FontAttributes="Bold"
+                        VerticalOptions="Center"
+                        HorizontalOptions="Start"
+                        TextColor="#333333" />
+
+                        <Button
+                        Grid.Column="1"
+                        Text="✕"
+                        Command="{Binding CloseCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="#666666"
+                        FontSize="18"
+                        WidthRequest="40"
+                        HeightRequest="40"
+                        CornerRadius="20"
+                        BorderWidth="1"
+                        BorderColor="LightGray" />
+                    </Grid>
+
+                    <!-- 2. Content Section with 2 Big Buttons -->
+                    <Grid Grid.Row="1" Padding="20" ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Button
+                        Grid.Column="0"
+                        Text="Quick Start"
+                        Command="{Binding QuickStartCommand}"
+                        BackgroundColor="#007ACC"
+                        TextColor="White"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        HeightRequest="80"
+                        CornerRadius="10" />
+
+                        <Button
+                        Grid.Column="1"
+                        Text="Documentation"
+                        Command="{Binding DocumentationCommand}"
+                        BackgroundColor="#28A745"
+                        TextColor="White"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        HeightRequest="80"
+                        CornerRadius="10" />
+                    </Grid>
+
+                    <!-- 3. Chat Section with 2 Long Vertical Buttons -->
+                    <Grid Grid.Row="2" Padding="20,0,20,20" ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Button
+                        Grid.Column="0"
+                        Text="💬 Chat Support"
+                        BackgroundColor="#17A2B8"
+                        TextColor="White"
+                        FontSize="14"
+                        HeightRequest="60"
+                        CornerRadius="8" />
+
+                        <Button
+                        Grid.Column="1"
+                        Text="📁 File Upload"
+                        BackgroundColor="#FD7E14"
+                        TextColor="White"
+                        FontSize="14"
+                        HeightRequest="60"
+                        CornerRadius="8" />
+                    </Grid>
+
+                    <!-- 4. Search Section -->
+                    <Grid Grid.Row="3" Padding="20" RowSpacing="10" VerticalOptions="Start">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Label
+                        Grid.Row="0"
+                        Text="Search Help Topics"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        TextColor="#333333"
+                        Margin="0,0,0,10" />
+
+                        <Grid Grid.Row="1" ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <Entry
+                            Grid.Column="0"
+                            Placeholder="Search for help topics..."
+                            BackgroundColor="White"
+                            TextColor="#333333"
+                            PlaceholderColor="#999999"
+                            HeightRequest="45"
+                            VerticalOptions="Center" />
+
+                            <Button
+                            Grid.Column="1"
+                            Text="🔍"
+                            BackgroundColor="#6C757D"
+                            TextColor="White"
+                            FontSize="16"
+                            WidthRequest="50"
+                            HeightRequest="45"
+                            CornerRadius="8" />
+                        </Grid>
+                    </Grid>
+
+                </Grid>
+            </Border>
+        
+    </Grid>
+</ContentPage>
